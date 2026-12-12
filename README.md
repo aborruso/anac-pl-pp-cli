@@ -32,7 +32,7 @@ Per aggiornarla all'ultima release del catalogo:
 npx -y @mvanhorn/printing-press-library update anac-pl
 ```
 
-Senza Node, con Go 1.26.6 o superiore:
+Senza Node, con Go 1.26.12 o superiore:
 
 ```bash
 go install github.com/mvanhorn/printing-press-library/library/other/anac-pl/cmd/anac-pl-pp-cli@latest
@@ -51,7 +51,7 @@ chmod +x anac-pl-pp-cli
 
 Su macOS, la prima volta va tolta la quarantena di Gatekeeper: `xattr -d com.apple.quarantine anac-pl-pp-cli`.
 
-### Dai sorgenti (richiede Go 1.26.6 o superiore)
+### Dai sorgenti (richiede Go 1.26.12 o superiore)
 
 ```bash
 git clone https://github.com/aborruso/anac-pl-pp-cli.git
