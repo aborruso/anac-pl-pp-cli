@@ -9,6 +9,7 @@ import (
 	"os"
 	"strings"
 
+	"anac-pl-pp-cli/internal/cliutil"
 	mcptools "anac-pl-pp-cli/internal/mcp"
 	"github.com/mark3labs/mcp-go/server"
 )
@@ -26,7 +27,7 @@ const (
 func main() {
 	s := server.NewMCPServer(
 		"Anac Pl",
-		"1.0.0",
+		cliutil.Version,
 		server.WithToolCapabilities(false),
 	)
 
