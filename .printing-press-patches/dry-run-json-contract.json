@@ -27,5 +27,5 @@
     "README.md",
     "SKILL.md"
   ],
-  "validated_outcome": "TestDryRunStampaSempreUnAnteprimaJSON covers the 15 argument sets that failed in the press 4.36.2 live matrix; `tail news --follow=false` exits 0 after one event."
+  "validated_outcome": "Live dogfood with press 4.36.2: 16/87 failed before, 87/87 passed after (marker status pass, hollow features export/search-local/sync as in the published entry). TestDryRunStampaSempreUnAnteprimaJSON replays the 15 failing argument sets; `tail news --follow=false` exits 0 after one event."
 }
