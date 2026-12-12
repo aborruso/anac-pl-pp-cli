@@ -196,7 +196,7 @@ Due copie della CLI non girano in parallelo: la seconda aspetta il proprio turno
 
 Il lock non è però ciò che garantisce il tetto - quello lo tiene `pace.lock`, che vale per un numero qualunque di processi. Serve come rete per il caso in cui quel file non sia utilizzabile e il ritmo torni a valere per il solo processo. Per questo `doctor` lo salta: un controllo di salute deve rispondere anche mentre un `sync` lavora.
 
-Ogni richiesta si presenta con un `User-Agent` che dichiara nome, versione e questo repository, così che chi amministra la piattaforma possa riconoscere il traffico e, se desse fastidio, scrivere invece di bloccare. L'intestazione comincia con quella di Chrome, come fanno Edge e Opera, perché il firewall davanti a `dati.anticorruzione.it` rifiuta ogni richiesta che non si presenti come un browser completo, anche la sola `Mozilla/5.0`.
+Ogni richiesta si presenta con un `User-Agent` che dichiara nome, versione e questo repository, così che chi amministra la piattaforma possa riconoscere il traffico e, se desse fastidio, scrivere invece di bloccare.
 
 `--rate-limit` esiste ancora, ma serve solo a rallentare ulteriormente: `--rate-limit 0.2` scende a una chiamata ogni cinque secondi, `--rate-limit 100` non alza nulla.
 

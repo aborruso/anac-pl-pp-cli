@@ -21,25 +21,25 @@ func TestUserAgent(t *testing.T) {
 			name:      "versione iniettata al build",
 			version:   "2026.9.5",
 			component: "anac-pl-pp-cli",
-			want:      BrowserPrefix + " anac-pl-pp-cli/2026.9.5 (+" + RepoURL + ")",
+			want:      "anac-pl-pp-cli/2026.9.5 (+" + RepoURL + ")",
 		},
 		{
 			name:      "il server MCP si nomina da se'",
 			version:   "2026.9.5",
 			component: "anac-pl-pp-mcp",
-			want:      BrowserPrefix + " anac-pl-pp-mcp/2026.9.5 (+" + RepoURL + ")",
+			want:      "anac-pl-pp-mcp/2026.9.5 (+" + RepoURL + ")",
 		},
 		{
 			name:      "senza componente si ripiega sulla CLI",
 			version:   "2026.9.5",
 			component: "",
-			want:      BrowserPrefix + " anac-pl-pp-cli/2026.9.5 (+" + RepoURL + ")",
+			want:      "anac-pl-pp-cli/2026.9.5 (+" + RepoURL + ")",
 		},
 		{
 			name:      "senza ldflags la versione non resta vuota",
 			version:   "",
 			component: "anac-pl-pp-cli",
-			want:      BrowserPrefix + " anac-pl-pp-cli/dev (+" + RepoURL + ")",
+			want:      "anac-pl-pp-cli/dev (+" + RepoURL + ")",
 		},
 	}
 
@@ -50,14 +50,6 @@ func TestUserAgent(t *testing.T) {
 				t.Errorf("UserAgent(%q) = %q, want %q", tt.component, got, tt.want)
 			}
 		})
-	}
-}
-
-// Il firewall di dati.anticorruzione.it accetta solo intestazioni che
-// cominciano come quella di un browser.
-func TestUserAgentApreComeUnBrowser(t *testing.T) {
-	if ua := UserAgent(""); !strings.HasPrefix(ua, BrowserPrefix+" ") {
-		t.Errorf("UserAgent non comincia con il prefisso del browser: %q", ua)
 	}
 }
 
